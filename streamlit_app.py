@@ -6,8 +6,8 @@ surface levels, one icon family, firefly-constellation texture) turns the genera
 containers into a designed product: header > hero > method > results > tool > footer.
 
 Serves the CPU product model (stack_strict_s42: calibrated stacked ensemble of three
-TF-IDF models) directly. Self-contained: the `hsc` package is vendored under src/, the
-model bundle and configs travel with the repo.
+TF-IDF models) directly. The `hsc` package is installed from a Git tag (requirements.txt); the
+model bundle and configs travel with the repo (HSC_ROOT points here).
 
 Research demo. Not a moderation verdict.
 """
@@ -17,11 +17,10 @@ from __future__ import annotations
 import base64
 import os
 import re
-import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+os.environ.setdefault("HSC_ROOT", os.path.dirname(os.path.abspath(__file__)))
 
 import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402

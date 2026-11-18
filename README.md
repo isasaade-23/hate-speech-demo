@@ -45,8 +45,8 @@ shares the machine. Python 3.14 with scikit-learn 1.9.0 loads the bundle unchang
 
 Input text is cleaned with the same pipeline used in training, the language is detected
 (`lingua`), and TF-IDF features feed the stacked ensemble, whose calibrated score is compared
-to a threshold tuned on the validation set (strict policy: only explicit hate is positive). The `hsc` package is vendored
-under `src/`; the model bundle and configs ship with the repo, so nothing is fetched at runtime.
+to a threshold tuned on the validation set (strict policy: only explicit hate is positive). The `hsc` package is installed from a Git tag
+(see `requirements.txt`); the model bundle and configs ship with the repo, so no model is fetched at runtime.
 
 ## Responsible use
 
