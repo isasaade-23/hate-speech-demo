@@ -668,7 +668,7 @@ SITE_CSS = """
   --primary:#EE6C4D; --danger:#B93A20; --success:#0F7A56; --warning:#8A5A10;
   --bone:#F6F2EE;
   /* spacing scale */
-  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:88px;
   /* shape + elevation */
   --r-card:14px; --r-pill:999px; --r-input:12px;
   --shadow-1:0 2px 12px rgba(31,48,80,.07);
@@ -1200,8 +1200,9 @@ T["en"].update({
     ],
     "p_what_label": "What the extension does",
     "p_soon": "Coming soon",
-    "p_demo_cap": "Version 1.1 on a test page with made-up comments. The extension outlines the "
-                  "messages above the threshold and shows their score. It does not delete anything.",
+    "p_demo_cap": "Version 1.1 on a test page with made-up comments. The extension blurs the "
+                  "messages above the threshold and shows their score, with a button to reveal them. "
+                  "It does not delete anything.",
     "p_feats": [
         ("Blurs hate in YouTube live chat", "Each message is scored as it arrives. Those above "
                                             "the threshold stay blurred."),
@@ -1250,8 +1251,9 @@ T["pt"].update({
     ],
     "p_what_label": "O que a extensão faz",
     "p_soon": "Em breve",
-    "p_demo_cap": "Versão 1.1 numa página de teste com comentários inventados. A extensão contorna "
-                  "as mensagens acima do limiar e mostra a nota de cada uma. Ela não apaga nada.",
+    "p_demo_cap": "Versão 1.1 numa página de teste com comentários inventados. A extensão embaça "
+                  "as mensagens acima do limiar e mostra a nota de cada uma, com um botão para revelar. "
+                  "Ela não apaga nada.",
     "p_feats": [
         ("Embaça ódio no chat ao vivo do YouTube", "Cada mensagem recebe uma pontuação ao "
                                                    "chegar. As que passam do limiar ficam embaçadas."),
@@ -1306,6 +1308,127 @@ a.pbtn:hover{ box-shadow:0 0 0 3px rgba(238,108,77,.2); transform:translateY(-1p
 </style>
 """
 
+# Product page (/) only: produto.py injects this after apply_theme(), so /tecnico keeps its layout.
+LAND_CSS = """
+<style>
+.block-container{ max-width:1180px; padding-left:clamp(16px,4vw,40px); padding-right:clamp(16px,4vw,40px); }
+
+/* header: brand | nav + primary action | quiet controls, one row */
+.secnav.inrow{ justify-content:flex-end; align-items:center; gap:var(--s2) 20px; margin:0; }
+.secnav.inrow a{ white-space:nowrap; }
+.secnav.inrow a{ padding-bottom:2px; }
+.secnav a.navcta{ color:#fff; background:var(--coral); border:none; border-radius:var(--r-pill);
+    padding:8px 16px; transition:transform .2s, box-shadow .2s; }
+.secnav a.navcta:hover, .secnav a.navcta:focus-visible{ color:#fff; transform:translateY(-1px);
+    box-shadow:0 0 0 3px rgba(238,108,77,.2); }
+[data-testid="stColumn"]:has(.st-key-lang_pt):has(.st-key-dark_toggle){
+    border-left:1px solid var(--line); padding-left:var(--s3); }
+.st-key-lang_en button, .st-key-lang_pt button, .st-key-dark_toggle button,
+.st-key-lang_en button[kind], .st-key-lang_pt button[kind]{
+    background:transparent !important; border:none !important; border-radius:0 !important;
+    box-shadow:none !important; color:var(--mute) !important; font-size:12px !important;
+    letter-spacing:1px; padding:6px 0 !important; margin:0 !important; }
+.st-key-lang_en button[kind="primary"], .st-key-lang_pt button[kind="primary"]{
+    background:transparent !important; color:var(--heading) !important;
+    box-shadow:inset 0 -2px 0 var(--coral) !important; }
+.st-key-lang_en button:hover, .st-key-lang_pt button:hover, .st-key-dark_toggle button:hover{
+    color:var(--heading) !important; }
+a.repobtn, a.repobtn:link, a.repobtn:visited{ background:none; box-shadow:none; color:var(--slate) !important;
+    padding:6px 0; min-height:0; font-size:12px; letter-spacing:1px; gap:6px; }
+.repobtn:hover{ box-shadow:none; transform:none; color:var(--heading) !important; }
+.headrule{ margin:var(--s3) 0 var(--s6); }
+@media (max-width:640px){
+  .secnav.inrow{ justify-content:flex-start; gap:var(--s3); }
+  [data-testid="stColumn"]:has(.st-key-lang_pt):has(.st-key-dark_toggle){ border-left:none; padding-left:0; }
+  /* EN / PT / theme / code stay on one row instead of stacking */
+  [data-testid="stColumn"]:has(.st-key-lang_pt):has(.st-key-dark_toggle) [data-testid="stHorizontalBlock"]{
+      flex-wrap:nowrap !important; gap:var(--s3) !important; }
+  [data-testid="stColumn"]:has(.st-key-lang_pt):has(.st-key-dark_toggle) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{
+      min-width:0 !important; width:auto !important; flex:0 1 auto !important; }
+}
+
+/* section rhythm and titles */
+.land h3{ color:var(--heading) !important; }
+.lsec{ margin:var(--s8) 0 0; }
+h2.lt{ font-size:clamp(26px,3vw,34px); font-weight:900; letter-spacing:-.6px; line-height:1.1;
+    color:var(--heading); margin:0 0 var(--s5); padding:0; border:none; }
+h2.lt .beta{ vertical-align:middle; }
+.lede{ font-size:17px; color:var(--mute); line-height:1.6; max-width:60ch; margin:0; }
+.lsplit{ display:grid; grid-template-columns:minmax(200px,.75fr) 2fr; gap:var(--s6); align-items:start; }
+.lsplit h2.lt{ margin:0; }
+
+/* hero: text left, demo video right */
+.land.hero-l{ margin:0; }
+.land.hero-l h1{ max-width:14ch; }
+[data-testid="stVideo"]{ border:1px solid var(--line); border-radius:var(--r-card); display:block; }
+[data-testid="stCaptionContainer"]{ font-size:12.5px; line-height:1.55; max-width:62ch; margin-top:var(--s2); }
+/* st.caption takes the light config.toml text color; follow the theme token instead */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] *{ color:var(--mute) !important; opacity:1; }
+
+/* the problem: two editorial columns, no cards */
+.prob{ display:grid; grid-template-columns:1fr 1fr; max-width:900px; }
+.prob article{ padding:0 var(--s6) 0 0; }
+.prob article + article{ padding:0 0 0 var(--s6); border-left:1px solid var(--line); }
+.prob article::before{ content:""; display:block; width:40px; height:3px; background:var(--coral);
+    border-radius:2px; margin:0 0 var(--s3); }
+.prob h3{ font-size:22px; font-weight:900; letter-spacing:-.3px; margin:0 0 var(--s2); }
+.prob p{ font-size:17px; color:var(--mute); line-height:1.6; margin:0; max-width:36ch; }
+
+/* what the extension does: one anchor, a typographic list, a privacy band */
+.feat{ display:grid; grid-template-columns:1fr 1.15fr; gap:var(--s5) var(--s7); }
+.f-main{ border-top:3px solid var(--coral); padding:var(--s4) 0 0; }
+.f-main h3{ font-size:clamp(24px,2.6vw,30px); font-weight:900; letter-spacing:-.5px; line-height:1.15;
+    margin:0 0 var(--s3); max-width:16ch; }
+.f-main p{ font-size:18px; color:var(--mute); line-height:1.6; margin:0; max-width:34ch; }
+.f-list article{ display:grid; grid-template-columns:.85fr 1.15fr; gap:var(--s4);
+    padding:var(--s4) 0; border-top:1px solid var(--line); }
+.f-list article:last-child{ border-bottom:1px solid var(--line); }
+.f-list h3{ font-size:17px; font-weight:900; line-height:1.3; }
+.f-list p{ font-size:15px; color:var(--mute); line-height:1.6; margin:0; }
+.f-band{ grid-column:1 / -1; display:flex; align-items:center; gap:var(--s4);
+    background:var(--slate-deep); border-radius:var(--r-card); padding:var(--s5) var(--s6); }
+.f-band .ico{ width:30px; height:30px; color:var(--coral); }
+.f-band h3{ font-size:22px; font-weight:900; color:#fff !important; margin:0 0 4px; }
+.f-band p{ font-size:16px; color:rgba(255,255,255,.8); line-height:1.55; margin:0; max-width:60ch; }
+
+/* try it now: left-aligned opener above the shared tool */
+.tryhead{ margin-bottom:var(--s4); }
+.tryhead h2.lt{ margin-bottom:var(--s2); }
+
+/* before you use it + closing */
+.land .honest{ font-size:16px; max-width:62ch; }
+.close{ display:grid; grid-template-columns:1.5fr 1fr; gap:var(--s6); align-items:stretch; }
+.c-wait{ background:var(--surface); border:1px solid var(--coral); border-radius:var(--r-card);
+    padding:var(--s6); }
+.c-wait h2.lt{ margin-bottom:var(--s3); }
+.c-wait > p{ font-size:19px; color:var(--heading); line-height:1.5; margin:0 0 var(--s4); max-width:40ch; }
+.c-wait > p.org{ max-width:none; font-size:15px; color:var(--mute); margin:var(--s5) 0 var(--s2); padding-top:var(--s4);
+    border-top:1px solid var(--line); }
+.c-kofi{ padding:var(--s6) 0 0; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s3); }
+.c-kofi .ico{ width:24px; height:24px; color:var(--coral); }
+.c-kofi h3{ font-size:20px; font-weight:900; }
+.c-kofi p{ font-size:16px; color:var(--mute); line-height:1.6; margin:0; max-width:34ch; }
+.land .techlink{ text-align:left; margin:var(--s7) 0 var(--s3); }
+.sitefoot{ margin-top:var(--s3); }
+
+@media (prefers-reduced-motion: no-preference){
+  .f-list article:nth-child(2), .prob article:nth-child(2){ transition-delay:.08s; }
+  .f-list article:nth-child(3){ transition-delay:.16s; }
+}
+@media (max-width:760px){
+  .lsec{ margin-top:var(--s7); }
+  .lsplit, .prob, .feat, .close{ grid-template-columns:1fr; }
+  .lsplit{ gap:var(--s4); }
+  .prob{ gap:var(--s5); }
+  .prob article, .prob article + article{ padding:0; border-left:none; }
+  .f-list article{ grid-template-columns:1fr; gap:var(--s1); }
+  .f-band{ flex-direction:column; align-items:flex-start; padding:var(--s5) var(--s4); }
+  .c-wait{ padding:var(--s5) var(--s4); }
+  .c-kofi{ padding-top:0; }
+}
+</style>
+"""
+
 
 def apply_theme():
     """Design system CSS, product-page CSS, dark override and session state.
@@ -1351,9 +1474,10 @@ def page_href(path: str) -> str:
     return f"{path}?lang={st.session_state.lang}&dark={dark}"
 
 
-def render_header(t, lang, nav) -> None:
+def render_header(t, lang, nav, cta=None) -> None:
     """Skip link, back-to-top, section nav, masthead with EN/PT/theme/code controls.
-    nav: list of (label, href) pairs."""
+    nav: list of (label, href) pairs. cta: optional (label, href) primary action; when given,
+    brand, nav and controls share one row (product page) instead of nav above the masthead."""
     st.markdown(
         f'<a class="skiplink" href="#tool">{t["skip"]}</a>'
         f'<div id="top"></div>'
@@ -1361,16 +1485,17 @@ def render_header(t, lang, nav) -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown(
-        html_block(
-            '<nav class="secnav" aria-label="sections">'
-            + "".join(f'<a href="{href}" target="_self">{label}</a>' for label, href in nav)
-            + "</nav>"
-        ),
-        unsafe_allow_html=True,
-    )
-
-    brand, controls = st.columns([0.58, 0.42], vertical_alignment="center")
+    navhtml = ("".join(f'<a href="{href}" target="_self">{label}</a>' for label, href in nav)
+               + (f'<a class="navcta" href="{cta[1]}" target="_self">{cta[0]}</a>' if cta else ""))
+    if cta:
+        brand, navcol, controls = st.columns([0.22, 0.52, 0.26], vertical_alignment="center",
+                                             gap="medium")
+        navcol.markdown(html_block(f'<nav class="secnav inrow" aria-label="sections">{navhtml}</nav>'),
+                        unsafe_allow_html=True)
+    else:
+        st.markdown(html_block(f'<nav class="secnav" aria-label="sections">{navhtml}</nav>'),
+                    unsafe_allow_html=True)
+        brand, controls = st.columns([0.58, 0.42], vertical_alignment="center")
     with brand:
         st.markdown(
             f'<style>.brandmark{{background-image:url("{MARK_URI}")}}</style>'
