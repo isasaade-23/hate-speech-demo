@@ -1308,14 +1308,14 @@ a.pbtn:hover{ box-shadow:0 0 0 3px rgba(238,108,77,.2); transform:translateY(-1p
 </style>
 """
 
-# Product page (/) only: produto.py injects this after apply_theme(), so /tecnico keeps its layout.
+# Both pages inject this after apply_theme(): layout, header row and section rhythm.
 LAND_CSS = """
 <style>
 .block-container{ max-width:1180px; padding-left:clamp(16px,4vw,40px); padding-right:clamp(16px,4vw,40px); }
 
 /* header: brand | nav + primary action | quiet controls, one row */
-.secnav.inrow{ justify-content:flex-end; align-items:center; gap:var(--s2) 20px; margin:0; }
-.secnav.inrow a{ white-space:nowrap; }
+.secnav.inrow{ justify-content:flex-end; align-items:center; gap:var(--s2) 16px; margin:0; }
+.secnav.inrow a, .brandslogan{ white-space:nowrap; }
 .secnav.inrow a{ padding-bottom:2px; }
 .secnav a.navcta{ color:#fff; background:var(--coral); border:none; border-radius:var(--r-pill);
     padding:8px 16px; transition:transform .2s, box-shadow .2s; }
@@ -1411,6 +1411,41 @@ h2.lt .beta{ vertical-align:middle; }
 .land .techlink{ text-align:left; margin:var(--s7) 0 var(--s3); }
 .sitefoot{ margin-top:var(--s3); }
 
+/* /tecnico: numbered list (method, roadmap), two reading columns, stat strip */
+.mlist article{ display:grid; grid-template-columns:96px minmax(180px,.8fr) 1.6fr; gap:var(--s4);
+    padding:var(--s4) 0; border-top:1px solid var(--line); align-items:baseline; }
+.mlist article:last-child{ border-bottom:1px solid var(--line); }
+.mlist .n{ display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:900;
+    letter-spacing:1.5px; color:var(--slate); }
+.mlist .n .ico{ width:14px; height:14px; }
+.mlist h3{ font-size:18px; font-weight:900; line-height:1.3; margin:0; }
+.mlist p{ font-size:15px; color:var(--mute); line-height:1.6; margin:0; max-width:62ch; }
+.mlist article.ship{ border-top:3px solid var(--coral); }
+.mlist article.ship .n{ color:var(--danger); }
+.mlist article.ship h3{ color:var(--coral) !important; }
+.rcols{ display:grid; grid-template-columns:1fr 1fr; }
+.rcols article{ padding:0 var(--s6) 0 0; }
+.rcols article + article{ padding:0 0 0 var(--s6); border-left:1px solid var(--line); }
+.rcols article::before{ content:""; display:block; width:40px; height:3px; background:var(--slate);
+    border-radius:2px; margin:0 0 var(--s3); }
+.rcols article.alt::before{ background:var(--coral); }
+.rcols .rlab{ font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--slate); margin:0; }
+.rcols article.alt .rlab{ color:var(--coral); }
+.rcols h3{ font-size:24px; font-weight:900; letter-spacing:-.4px; margin:6px 0 var(--s2); }
+.rcols p{ font-size:16px; color:var(--mute); line-height:1.6; margin:0 0 var(--s3); max-width:46ch; }
+.rcols .ms{ display:flex; gap:7px; flex-wrap:wrap; }
+.rcols .ms span{ font-size:12px; font-weight:700; color:var(--heading); background:var(--surface-2);
+    border-radius:var(--r-pill); padding:4px 10px; }
+.rcols article.alt .ms span{ color:var(--danger); background:rgba(238,108,77,.10); }
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); margin:0 0 var(--s6); }
+.stats .stat{ padding:0 var(--s5); border-left:1px solid var(--line); }
+.stats .stat:first-child{ padding-left:0; border-left:none; }
+.stats .v{ font-size:clamp(40px,4.5vw,56px); font-weight:900; letter-spacing:-2px; line-height:1;
+    color:var(--heading); font-variant-numeric:tabular-nums; }
+.stats .stat.alt .v{ color:var(--coral); }
+.stats .k{ font-size:14px; color:var(--mute); line-height:1.5; margin-top:var(--s2); max-width:30ch; }
+.land .hero{ margin-top:var(--s6); }
+
 @media (prefers-reduced-motion: no-preference){
   .f-list article:nth-child(2), .prob article:nth-child(2){ transition-delay:.08s; }
   .f-list article:nth-child(3){ transition-delay:.16s; }
@@ -1422,6 +1457,10 @@ h2.lt .beta{ vertical-align:middle; }
   .prob{ gap:var(--s5); }
   .prob article, .prob article + article{ padding:0; border-left:none; }
   .f-list article{ grid-template-columns:1fr; gap:var(--s1); }
+  .mlist article{ grid-template-columns:1fr; gap:var(--s1); }
+  .rcols, .stats{ grid-template-columns:1fr; gap:var(--s5); }
+  .rcols article, .rcols article + article{ padding:0; border-left:none; }
+  .stats .stat{ padding:0; border-left:none; }
   .f-band{ flex-direction:column; align-items:flex-start; padding:var(--s5) var(--s4); }
   .c-wait{ padding:var(--s5) var(--s4); }
   .c-kofi{ padding-top:0; }
@@ -1488,7 +1527,7 @@ def render_header(t, lang, nav, cta=None) -> None:
     navhtml = ("".join(f'<a href="{href}" target="_self">{label}</a>' for label, href in nav)
                + (f'<a class="navcta" href="{cta[1]}" target="_self">{cta[0]}</a>' if cta else ""))
     if cta:
-        brand, navcol, controls = st.columns([0.22, 0.52, 0.26], vertical_alignment="center",
+        brand, navcol, controls = st.columns([0.2, 0.54, 0.26], vertical_alignment="center",
                                              gap="medium")
         navcol.markdown(html_block(f'<nav class="secnav inrow" aria-label="sections">{navhtml}</nav>'),
                         unsafe_allow_html=True)
