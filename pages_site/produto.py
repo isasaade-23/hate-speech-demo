@@ -1,10 +1,14 @@
 """Product page (/): the extension (coming soon, waitlist) and the classifier to try now."""
 
+from pathlib import Path
+
 import streamlit as st
 
 from site_common import (KOFI, ORGS, T, WAITLIST, apply_theme, html_block, ico, page_href,
                          render_footer, render_header, render_reveal, render_support,
                          render_tool)
+
+_DEMO = Path(__file__).resolve().parent.parent / "assets" / "demo_extensao.mp4"
 
 apply_theme()
 lang = st.session_state.lang
@@ -45,7 +49,20 @@ st.markdown(
     <h2 class="seclabel reveal">{ico("i-fly")} {t["p_what_label"]} <span class="beta">{t["p_soon"]}</span></h2>
     <div class="steps three">{_feats}</div>
   </section>
+</main>
+"""),
+    unsafe_allow_html=True,
+)
 
+if _DEMO.exists():
+    _, _mid, _ = st.columns([1, 6, 1])
+    with _mid:
+        st.video(str(_DEMO), autoplay=True, loop=True, muted=True)
+        st.caption(t["p_demo_cap"])
+
+st.markdown(
+    html_block(f"""
+<main class="land">
   <div class="cta reveal" id="tool">
     <h2 class="go">{ico("i-fly")} {t["p_try_label"]}</h2>
     <p class="tag" style="margin:8px auto 0">{t["p_try_sub"]}</p>

@@ -1200,6 +1200,8 @@ T["en"].update({
     ],
     "p_what_label": "What the extension does",
     "p_soon": "Coming soon",
+    "p_demo_cap": "Version 1.1 on a test page with made-up comments. The extension outlines the "
+                  "messages above the threshold and shows their score. It does not delete anything.",
     "p_feats": [
         ("Blurs hate in YouTube live chat", "Each message is scored as it arrives. Those above "
                                             "the threshold stay blurred."),
@@ -1248,6 +1250,8 @@ T["pt"].update({
     ],
     "p_what_label": "O que a extensão faz",
     "p_soon": "Em breve",
+    "p_demo_cap": "Versão 1.1 numa página de teste com comentários inventados. A extensão contorna "
+                  "as mensagens acima do limiar e mostra a nota de cada uma. Ela não apaga nada.",
     "p_feats": [
         ("Embaça ódio no chat ao vivo do YouTube", "Cada mensagem recebe uma pontuação ao "
                                                    "chegar. As que passam do limiar ficam embaçadas."),
